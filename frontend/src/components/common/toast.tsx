@@ -16,7 +16,7 @@ import overlay from '../../utils/overlay';
  * The main prompt for all messages following fetch methods.
  *
  * @file defines feedback toast that relays message from backend.
- * @date 2021-07-18
+ * @date 2022-07-18
  */
 
 export const Toast = ({

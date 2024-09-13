@@ -13,60 +13,79 @@ https://docs.djangoproject.com/en/3.2/ref/settings/
 import os
 from datetime import timedelta
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 import dj_database_url
 
-if not os.path.exists("env.py"):
-    pass
-else:
-    import env
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get("SECRET_KEY")
+# Raises django's ImproperlyConfigured exception if SECRET_KEY not in os.os.getenviron
+SECRET_KEY = os.getenv('SECRET_KEY')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = "DEVELOPMENT" in os.environ
+# False if not in os.environ
+DEBUG = os.getenv("DEVELOPMENT")
 
-if "DEVELOPMENT" in os.environ:
+if DEBUG:
     ALLOWED_HOSTS = []
 else:
-    # ALLOWED_HOSTS = ["thrifthub-backend.herokuapp.com", "localhost"]
+    # ALLOWED_HOSTS = ["GoldenHome-Marketplace-backend.herokuapp.com", "localhost"]
     ALLOWED_HOSTS = ["*"]
 
-# Application definition
+"""
+Project Apps Definitions
+Django Apps - Django Internal Apps
+Third Party Apps - Apps installed via requirements.txt
+Project Apps - Project owned / created apps
+Installed Apps = Django Apps + Third Part apps + Projects Apps
+"""
 
-INSTALLED_APPS = [
+DJANGO_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+]
+
+THIRD_PARTY_APPS = [
+    'drf_api_logger',
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
     "dj_rest_auth",
     "django_countries",
-    "store",
-    "account",
-    "vendor",
-    "order",
     "corsheaders",
     "mptt",
     "versatileimagefield",
     "django_filters",
     "rest_framework",
     "drf_yasg",
-    # "knox",
-    "storages",
+    'storages',
     "graphene_django",
+    # "knox",
+    # 'import_export',
+    # 'django_extensions',
+    # 'djangoql',
+    # 'post_office',
+    # 'allauth',
+    # 'allauth.account',
 ]
+
+PROJECT_APPS = [
+    "store",
+    "account",
+    "vendor",
+    "order",
+]
+
+INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + PROJECT_APPS
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -77,6 +96,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    'drf_api_logger.middleware.api_logger_middleware.APILoggerMiddleware',
 ]
 
 ROOT_URLCONF = "core.urls"
@@ -101,20 +121,19 @@ ACCOUNT_AUTHENTICATION_METHOD = "username_email"
 ACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_USERNAME_MIN_LENGTH = 4
 
-
 WSGI_APPLICATION = "core.wsgi.application"
 
 SWAGGER_SETTINGS = {
     "DEFAULT_AUTO_SCHEMA_CLASS": "core.yasg.CompoundTagsSchema",
     "DEFAULT_GENERATOR_CLASS": "core.yasg.CustomOpenAPISchemaGenerator",
+    "DEFAULT_INFO": "core.yasg.api_info"
 }
 
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
-
-if "DATABASE_URL" in os.environ:
-    DATABASES = {"default": dj_database_url.parse(os.environ.get("DATABASE_URL"))}
+if os.getenv("DATABASE_URL"):
+    DATABASES = {"default": dj_database_url.parse(os.getenv("DATABASE_URL"))}
 else:
     DATABASES = {
         "default": {
@@ -160,33 +179,23 @@ USE_THOUSAND_SEPARATOR = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/3.2/howto/static-files/
-
-STATIC_URL = "/static/"
-STATICFILES_DIRS = (os.path.join(BASE_DIR, "static"),)
-# STATICFILES_DIRS = str(BASE_DIR / "static/")
-# STATICFILES_DIRS = [
-#     str(BASE_DIR / "static"),
-#     "/var/www/static/",
-# ]
+STATIC_URL = "/staticfiles/"
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
 MEDIA_URL = "/media/"
+STATICFILES_DIRS = (os.path.join(BASE_DIR, "static"),)
+MEDIAFILES_LOCATION = 'media'
 MEDIA_ROOT = str(BASE_DIR / "media/")
-# MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
-DEFAULT_FILE_STORAGE = "django.core.files.storage.FileSystemStorage"
-
-if "USE_AWS" in os.environ:
+if os.getenv("USE_S3"):
     # Cache control
-    AWS_S3_OBJECT_PARAMETERS = {
-        "Expires": "Thu, 31 Dec 2099 20:00:00 GMT",
-        "CacheControl": "max-age=94608000",
-    }
-
+    AWS_S3_OBJECT_PARAMETERS = {"CacheControl": 'max-age=86400',}
     # Bucket Config
-    AWS_STORAGE_BUCKET_NAME = "thrifthub"
-    AWS_S3_REGION_NAME = "ap-southeast-1"
-    AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
-    AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY")
+    AWS_STORAGE_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME")
+    AWS_S3_REGION_NAME = "us-east-1"
+    AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
+    AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
+    AWS_DEFAULT_ACL = None
     AWS_S3_CUSTOM_DOMAIN = f"{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com"
 
     # Static and media files
@@ -226,24 +235,24 @@ REST_FRAMEWORK = {
 }
 
 # Stripe
-STRIPE_PUBLIC_KEY = os.environ.get("STRIPE_PUBLIC_KEY")
-STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")
+STRIPE_PUBLIC_KEY = os.getenv("STRIPE_PUBLIC_KEY")
+STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY")
 STRIPE_WH_SECRET = os.getenv("STRIPE_WH_SECRET")
 
 SESSION_COOKIE_AGE = 86400
 CART_SESSION_ID = "cart"
 
-if "DEVELOPMENT" in os.environ:
+if DEBUG:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-    DEFAULT_FROM_EMAIL = "noreply@thrifthub.com"
+    DEFAULT_FROM_EMAIL = "noreply@GoldenHome-Marketplace.com"
 else:
     EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
     EMAIL_USE_TLS = True
     EMAIL_PORT = 587
     EMAIL_HOST = "smtp.gmail.com"
-    EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER")
-    EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD")
-    DEFAULT_FROM_EMAIL = os.environ.get("EMAIL_HOST_USER")
+    EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+    EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
+    DEFAULT_FROM_EMAIL = os.getenv("EMAIL_HOST_USER")
 
 
 VERSATILEIMAGEFIELD_SETTINGS = {
@@ -315,22 +324,23 @@ AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
 ]
 
-# CORS_ALLOWED_ORIGINS = [
-#     "http://localhost:3000",
-#     "http://127.0.0.1:8001",
-#     "https://thrifthub.vercel.app",
-#     "https://thrift-hub.vercel.app",
-#     "https://thrifthub-dev.vercel.app",
-#     "https://thrifthub-prod.vercel.app",
-#     "https://thrifthub-test.vercel.app",
-#     "http://localhost:19006",
-#     "http://192.168.1.3:19006/",
-#     "http://192.168.1.3:19006/",
-# ]
+CORS_ORIGIN_WHITELIST = [
+    "https://GoldenHome-Marketplace-backend.onrender.com",
+    "http://localhost:3000",
+    "http://127.0.0.1:8001",
+    "https://GoldenHome-Marketplace.vercel.app",
+    "https://GoldenHome-Marketplace.vercel.app",
+    "https://GoldenHome-Marketplace-dev.vercel.app",
+    "https://GoldenHome-Marketplace-prod.vercel.app",
+    "https://GoldenHome-Marketplace-test.vercel.app",
+    "http://localhost:19006",
+    "http://192.168.1.3:19006",
+    "http://192.168.1.3:19006",
+]
 
 # CORS_ALLOWED_ORIGIN_REGEXES = [
-#     r"^https://\w+\.thrifthub\.app$",
-#     r"^https://\w+\.thrift-hub\.app$",
+#     r"^https://\w+\.GoldenHome-Marketplace\.app$",
+#     r"^https://\w+\.GoldenHome-Marketplace\.app$",
 # ]
 
 # CSRF_TRUSTED_ORIGINS = [
@@ -340,16 +350,6 @@ AUTHENTICATION_BACKENDS = [
 # CORS_EXPOSE_HEADERS = ["Content-Type", "X-CSRFToken", "Authorization"]
 CORS_ALLOW_CREDENTIALS = True
 CORS_ORIGIN_ALLOW_ALL = True
-# CORS_ALLOW_ALL_ORIGINS = True
-# CORS_ALLOWED_ORIGIN_REGEXES
-# CORS_ALLOW_METHODS = [
-#     "DELETE",
-#     "GET",
-#     "OPTIONS",
-#     "PATCH",
-#     "POST",
-#     "PUT",
-# ]
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(days=15),
@@ -359,3 +359,34 @@ SIMPLE_JWT = {
     "ALGORITHM": "HS512",
     "SIGNING_KEY": SECRET_KEY,
 }
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+        "file": {
+            "class": "logging.FileHandler",
+            "filename": "general.log",
+            "formatter": "verbose",
+        },
+    },
+    "loggers": {
+        "": {
+            "handlers": ["console", "file"],
+            "level": os.getenv("DJANGO_LOG_LEVEL", "DEBUG"),
+        }
+    },
+    "formatters": {
+        "verbose": {
+            "format": "{asctime} ({levelname})- {name}- {message}",
+            "style": "{",
+        }
+    },
+}
+
+DRF_API_LOGGER_DATABASE = os.getenv("DRF_API_LOGGER_DATABASE", False)
+# DRF_LOGGER_QUEUE_MAX_SIZE = int(os.getenv("DRF_LOGGER_QUEUE_MAX_SIZE", 50))  # Default to 50 if not specified.
+# DRF_LOGGER_INTERVAL = int(os.getenv("DRF_LOGGER_INTERVAL", 10))  # In Seconds, Default to 10 seconds if not specified.
+# DRF_API_LOGGER_DEFAULT_DATABASE = os.getenv("DRF_API_LOGGER_DEFAULT_DATABASE", "default")
+DRF_API_LOGGER_PATH_TYPE = os.getenv("DRF_API_LOGGER_PATH_TYPE", "FULL_PATH")
