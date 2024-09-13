@@ -1,451 +1,688 @@
-[![runs with Expo Go](https://img.shields.io/badge/Runs%20with%20Expo%20Go-000.svg?style=flat-square&logo=EXPO&labelColor=f3f3f3&logoColor=000)](https://expo.io/client)
+<div align="center">
 
-[![runs with Expo Go](https://img.shields.io/badge/Runs%20with%20Expo%20Go-4630EB.svg?style=flat-square&logo=EXPO&labelColor=f3f3f3&logoColor=000)](https://expo.io/client)
-# MS4 Thrift-Hub
-An online thriftstore.
+  <!-- Banner / Logo -->
+  <img src="docs/brand/goldenhome-banner.png" alt="GoldenHome Marketplace" width="860" />
 
+  <!-- Title -->
+  <h1 style="margin: 16px 0;">🛒 GoldenHome Marketplace</h1>
 
-An app that allows users to post second-hand goods and connect with members interested in such goods.
+  <!-- Professional subtitle for resume/technical readers -->
+  <p style="max-width: 920px; line-height:1.9; font-size: 15.5px;">
+    A private B2B platform developed for <strong>Kadiwar Trading</strong>, designed for wholesale
+    distribution of household goods — with a special focus on kitchenware. The platform follows a
+    <strong>multi-vendor model</strong>: selected vendors integrate their accounting and inventory systems,
+    synchronize their catalogs, and present them alongside Kadiwar’s own products in a unified catalog.
+    Settlements are handled <strong>transparently and commission-based</strong> by Kadiwar.
+  </p>
 
+  <!-- Language switch buttons -->
+  <p>
+    <!-- If this file is the English version, the Persian link points to README.fa.md -->
+    <a href="./README.fa.md">
+      <img alt="Persian Version"
+           src="https://img.shields.io/badge/Persian%20Version-000?style=for-the-badge&logo=readme&logoColor=fff" />
+    </a>
+  </p>
 
-[TOC levels=3]: # "## Contents"
-## Contents
-- [UX](#ux)
-  - [User Stories](#user-stories)
-  - [Wireframes](#wireframes)
-  - [Design](#design)
-- [Features](#features)
-  - [Existing Features](#existing-features)
-  - [Features Left to Implement](#features-left-to-implement)
-- [Technologies](#technologies)
-  - [Frameworks and Libraries](#frameworks-and-libraries)
-  - [Programs and Software](#programs-and-software)
-- [Notes](#notes)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Cloning This Repository](#cloning-this-repository)
-- [Credits](#credits)
-  - [Code](#code)
-  - [Content and Media](#content-and-media)
-  - [Acknowledgements](#acknowledgements)
+  <!-- Technology shields -->
+  <p>
+    <img src="https://img.shields.io/badge/Backend-Django%20%7C%20DRF-0C4B33?style=for-the-badge&logo=django&logoColor=fff" alt="Backend: Django & DRF" />
+    <img src="https://img.shields.io/badge/Frontend-React%20Native%20%7C%20Expo-4630EB?style=for-the-badge&logo=react&logoColor=fff" alt="Frontend: React Native & Expo" />
+    <img src="https://img.shields.io/badge/Database-PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=fff" alt="Database: PostgreSQL" />
+    <img src="https://img.shields.io/badge/Cache-Redis-D82C20?style=for-the-badge&logo=redis&logoColor=fff" alt="Cache: Redis" />
+    <img src="https://img.shields.io/badge/Infra-Docker%20%7C%20Nginx-2496ED?style=for-the-badge&logo=docker&logoColor=fff" alt="Infra: Docker & Nginx" />
+  </p>
 
-## UX
-### User Stories
-#### New Visitor Goals
-- As a new vistor, I want to have a good understanding of what the website does.
-- As a new visitor, I want to be able to register for an account.
-#### Returning Visitor Goals
-- As a Returning Visitor, I want to be able to log in securely.
-- As a Returning Visitor, I want to be able to create a listing.
-- As a Returning Visitor, I want to be able to see my listing.
-- As a Returning Visitor, I want to be able to edit my listing.
-- As a Returning Visitor, I want to be able to delete my listing.
-- As a Returning Visitor, I want to be able to sell my listing.
-- As a Returning Visitor, I want to be able to connect with who is purchasing my listing.
-- As a Returning Visitor, I want to be able to collect payment from who is purchasing my listing.
-- As a Returning Visitor, I want to be able to cancel the purchase of my listing.
-#### Frequent Visitor Goals
-- As a Frequent Visitor, I want to be able to search listings I have created.
-- As a Frequent Visitor, I want to be able to search listings created by others.
-- As a Frequent Visitor, I want to be able to save listings created by others.
-- As a Frequent Visitor, I want to be able to see my saved listings created by others.
-- As a Frequent Visitor, I want to be able to remove listings created by others I have previously saved.
-- As a Frequent Visitor, I want to  able to delete my account.
+  <!-- General helpful links -->
+  <p>
+    <a href="https://expo.dev/client" target="_blank">
+      <img src="https://img.shields.io/badge/Runs%20with%20Expo%20Go-4630EB.svg?style=flat-square&logo=EXPO&labelColor=f3f3f3&logoColor=000" alt="Runs with Expo Go">
+    </a>
+    <a href="https://www.djangoproject.com/" target="_blank">
+      <img src="https://img.shields.io/badge/Django%20%7C%20DRF-0C4B33.svg?style=flat-square&logo=django&logoColor=0C4B33&labelColor=fff" alt="Django & DRF">
+    </a>
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-000.svg?style=flat-square" alt="MIT License">
+    </a>
+    <a href="CODE_OF_CONDUCT.md">
+      <img src="https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg?style=flat-square" alt="Contributor Covenant 2.1">
+    </a>
+    <a href="CONTRIBUTING.md">
+      <img src="https://img.shields.io/badge/Contributing-Guide-444.svg?style=flat-square" alt="Contributing Guide">
+    </a>
+  </p>
 
-### Wireframes
-#### Concept
+  <!-- Repo shields (since it is public) -->
+  <p>
+    <a href="https://github.com/PeakPy/GoldenHome-Marketplace/commits">
+      <img src="https://img.shields.io/github/commit-activity/m/PeakPy/GoldenHome-Marketplace?style=flat-square&logoColor=000&label=commit%20activity&labelColor=fafafa&color=4630EB" alt="Commit Activity">
+    </a>
+  </p>
 
-The project can be understood as a social network with <em><b>collections</b></em> or <em><b>arrangements</b></em> with the ability to broadcast <em><b>items for sale</b></em> or <em><b>guage prices</b></em> for second-hand goods.
+</div>
 
-<hr>
+<hr/>
 
-<details><summary><em><b>Store </b></em> (items)    </summary>
+<!-- Legal note -->
+<blockquote>
+  <strong>Legal Notice:</strong> This repository contains only the presentable version of the project.
+  Newer/production versions are not publicly available, and all rights are reserved by
+  <strong>Kadiwar Trading</strong>.
+</blockquote>
+
+---
+
+## 🚀 Getting Started
+
+**GoldenHome Marketplace** is structured as a **Monorepo**, allowing seamless and professional management of both backend and frontend applications.
+This architecture ensures the project’s development, deployment, and maintenance are unified, fast, and standardized.
+
+---
+
+### 📂 Root Scripts (`package.json`)
+
+* **`configure:path`** → Runs [`configurePath.js`](./configurePath.js) to properly set up backend environment paths.
+* **`configure:backend`** → Runs [`configureBackend.js`](./configureBackend.js) to prepare the Django backend environment (Python packages and environment variables).
+* **`setup:backend`** → Sequentially executes `configure:path` and `configure:backend`.
+* **`start:backend`** → Runs the backend start script defined in [`backend/package.json`](./backend/package.json).
+* **`start:frontend`** → Runs the frontend start script defined in [`frontend/package.json`](./frontend/package.json).
+* **`dev`** → Uses `concurrently` to launch both backend and frontend simultaneously for smooth development workflow.
+
+---
+
+### ⚙️ Backend [`backend/package.json`](./backend/package.json)
+
+* **`start`** → Executes [`start.sh`](./backend/start.sh), which includes:
+
+  * Activating the virtual environment (venv)
+  * Applying database migrations
+  * Starting the Django development server
+
+> 🔹 On Windows, use **Git Bash** or **WSL**.
+> 🔹 Ensure the file is executable: `chmod +x backend/start.sh`
+
+---
+
+### 🎨 Frontend [`frontend/package.json`](./frontend/package.json)
+
+* **`start`** → Launches the application with the `expo start` command.
+
+---
+## 🛠️ Project Setup
+
+### Prerequisites
+
+* Node.js (LTS) + Yarn
+* Python (version 3.11 or higher)
+* Git
+* (Optional) PostgreSQL and Redis for running the backend in full production-like mode
+
+---
+
+### Installation Steps
+
+1. **Clone the Repository**
+
+   ```bash
+   git clone https://github.com/PeakPy/GoldenHome-Marketplace.git
+   cd GoldenHome-Marketplace
+   ```
+
+2. **Install Dependencies**
+
+   ```bash
+   yarn install
+   ```
+
+   (All dependencies will be installed using **Yarn Workspaces** for efficient management.)
+
+3. **Configure the Backend**
+
+   ```bash
+   yarn setup:backend
+   ```
+
+4. **Run Backend and Frontend Concurrently**
+
+   ```bash
+   yarn dev
+   ```
+
+   Or run them separately:
+
+   ```bash
+   yarn start:backend
+   yarn start:frontend
+   ```
+
+---
+
+> 💡 **Tip:**
+> Before starting the backend, make sure **PostgreSQL** and **Redis** are running.
+> Otherwise, certain features (authentication, caching, database operations) may not function correctly.
+
+---
+## 🔧 Configuration Notes
+
+* The **backend API URL** should be managed from a single source in the frontend:
+
+  * [`frontend/src/config.ts`](./frontend/src/config.ts)
+  * or [`frontend/src/constants/backend.constants.ts`](./frontend/src/constants/backend.constants.ts)
+
+* It is recommended to use **environment variables** (`.env`) or Expo’s `app.config.ts` to handle **DEV/PROD** differences.
+
+---
+
+## ✅ TODO
+
+* [ ] Define the `API_URL` in one of the above files and use it consistently.
+* [ ] Implement a DEV/PROD switch using environment variables or build configuration.
+
+> The old frontend was still connected to a deprecated Heroku backend; the new backend URL must replace it.
+
+---
+
+## 📜 Configuration Scripts
+
+* **`configurePath.js`** → Sets up necessary backend paths.
+* **`configureBackend.js`** → Prepares the backend environment (env variables and packages).
+* **`start.sh`** → Initializes the backend by:
+
+  * Activating the virtual environment (venv)
+  * Applying database migrations
+  * Starting the Django development server
+
+---
+
+> 💡 **Tip:**
+> Always update the `API_URL` variable before deploying. Inconsistent API endpoints between DEV and PROD can cause unexpected behavior in the frontend.
+
+---
+
+## 📂 Directory Structure
+
+The project follows a **Monorepo architecture**. Both backend and frontend are modular and fully testable, demonstrating a professional, scalable design ready for team-based development.
+
+<details>
+<summary><em><b>Directory Tree Overview</b></em></summary>
 <br>
 
-[<div style="text-align:center"><img src="https://github.com/israelias/cheathub/blob/master/public/MS3_Wireframes_01.jpg?raw=true" width="600px"></div>](https://github.com/israelias/cheathub/blob/master/public/MS3_Wireframes_01.jpg?raw=true)
+```
+.
+├── backend/                 # Django/DRF backend service
+│   ├── account/              # User account & payment management app
+│   │   ├── migrations/
+│   │   ├── tests/            # Unit tests (models, serializers, views, URLs)
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   └── urls.py
+│   ├── order/                # Order and shopping cart management
+│   ├── store/                # Product management
+│   ├── vendor/               # Vendor management
+│   ├── core/                 # Project core (settings, urls, schema, ...)
+│   ├── documentation/        # Project documentation
+│   ├── media/                # Uploaded media files
+│   ├── static/               # Static files
+│   ├── staticfiles/          # Collected static output
+│   ├── manage.py
+│   ├── requirements.txt
+│   ├── Procfile              # Deployment on services (Heroku/Render, etc.)
+│   ├── package.json
+│   ├── start.sh
+│   └── README.md
+│
+├── frontend/                # React Native / Expo frontend app
+│   ├── src/
+│   │   ├── components/        # UI components (account, products, orders, etc.)
+│   │   ├── context/           # State management with Context API
+│   │   ├── navigation/        # Navigation stacks
+│   │   ├── screens/           # Main application screens
+│   │   ├── hooks/             # Custom React hooks
+│   │   ├── services/          # API communication with backend
+│   │   ├── utils/             # Utility functions
+│   │   ├── constants/         # App constants
+│   │   ├── types.ts           # TypeScript types
+│   │   └── core.tsx
+│   ├── native/               # Native-specific features
+│   ├── web-build/            # Web build output
+│   ├── assets/               # Frontend assets (images, icons, fonts)
+│   ├── App.tsx
+│   ├── tsconfig.json
+│   ├── package.json
+│   └── README.md
+│
+├── docs/                    # Documentation and graphic assets (logo, banner, ...)
+├── configureBackend.js       # Backend configuration script
+├── configurePath.js          # Path setup script
+├── package.json              # Root-level scripts
+├── yarn.lock
+├── LICENSE                   # Project license (MIT)
+├── CONTRIBUTING.md           # Contribution guide
+├── CODE_OF_CONDUCT.md        # Collaboration rules
+├── SECURITY.md               # Security policy
+└── README.md
+```
+
+</details>
+
+---
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+
+---
+
+## 📑 Table of Contents
+
+* [🎨 User Experience (UX)](#-user-experience-ux)
+
+  * [User Stories](#user-stories)
+  * [Wireframes](#wireframes)
+
+* [⚡ Features](#-features)
+
+  * [Existing Features](#existing-features)
+  * [Planned Features](#features-left-to-implement)
+
+* [🛠️ Technologies](#-technologies)
+
+  * [Frameworks & Libraries](#frameworks-and-libraries)
+  * [Programs & Software](#programs-and-software)
+
+* [🧪 Testing](#testing)
+
+* [🚀 Deployment](#deployment)
+
+* [📎 Credits](#credits)
+
+  * [Content & Media](#content-and-media)
+
+* [🙏 Acknowledgments](#acknowledgments)
+
+* [📜 License](#license)
+
+---
+## 🎨 User Experience (UX)
+
+### 👤 User Stories
+
+#### 🆕 New Visitor Goals
+
+* Quickly understand the platform’s capabilities.
+* Easily register for an account.
+
+#### 🔑 Returning Visitor Goals
+
+* Securely log in to an account.
+* Create new product listings.
+* View and manage active/inactive listings.
+* Edit listing details.
+* Delete unavailable listings.
+* Mark listings as “Sold.”
+* Communicate directly with buyers for coordination.
+* Process payments securely.
+* Cancel a purchase agreement if needed.
+
+#### 🔄 Frequent Visitor Goals
+
+* Search through personal listings.
+* Browse listings created by other users.
+* Save listings of interest for later.
+* Manage saved listings (add/remove).
+* Delete account when no longer needed.
+
+---
+
+### 🖼️ Wireframes
+
+The platform is designed to function like a **private social network**:
+users can publish their products, compare prices, and manage the buying/selling process in a secure environment.
+
+<details><summary><b>🛍️ Store</b></summary>
 <br>
+<div align="center">
+  <img src="docs/assets/MS3_Wireframes_01.jpg" width="600" alt="Store Wireframe">
+</div>
 </details>
 <hr>
 
-
-<details><summary><em><b>Categories</b></em> (playlist)   </summary>
+<details><summary><b>📂 Categories</b></summary>
 <br>
-
-[<div style="text-align:center"><img src="https://github.com/israelias/cheathub/blob/master/public/MS3_Wireframes_02.jpg?raw=true" width="600px"></div>](https://github.com/israelias/cheathub/blob/master/public/MS3_Wireframes_02.jpg?raw=true)
-
-<br>
+<div align="center">
+  <img src="docs/assets/MS3_Wireframes_02.jpg" width="600" alt="Categories Wireframe">
+</div>
 </details>
 <hr>
 
-
-<details><summary><em><b>Search</b></em> (filter)    </summary>
+<details><summary><b>🔎 Search</b></summary>
 <br>
-
-[<div style="text-align:center"><img src="https://github.com/israelias/cheathub/blob/master/public/MS3_Wireframes_03.jpg?raw=true" width="600px"></div>](https://github.com/israelias/cheathub/blob/master/public/MS3_Wireframes_03.jpg?raw=true)
-
-<br>
+<div align="center">
+  <img src="docs/assets/MS3_Wireframes_03.jpg" width="600" alt="Search Wireframe">
+</div>
 </details>
 <hr>
 
-<details><summary><em><b>Membership/payments</b></em> (e-commerce)   </summary>
+<details><summary><b>💳 Membership / Payments</b></summary>
 <br>
-
-[<div style="text-align:center"><img src="https://github.com/israelias/cheathub/blob/master/public/MS3_Wireframes_02.jpg?raw=true" width="600px"></div>](https://github.com/israelias/cheathub/blob/master/public/MS3_Wireframes_02.jpg?raw=true)
-
-<br>
+<div align="center">
+  <img src="docs/assets/MS3_Wireframes_02.jpg" width="600" alt="Payments Wireframe">
+</div>
 </details>
-<hr>
 
-### Design
+---
 
-#### Theme
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
 
+---
+## ⚡ Features
 
-#### Colors
+### ✅ Existing Features
 
+#### 🏬 Store
 
-## Features
-### Existing Features
+All product-related capabilities for vendors. Vendors can organize their store so that their products are presented in a structured and user-friendly way.
 
-#### User Registration
-- The website features the ability to `sign up`, `sign in` and `sign out` in order to conditionally access existing features. A user is based on the `user` model, which requires `username`, `email` and `password` for new users and only the latter two for existing users. For security, only usernames are stored in `local storage` while `tokens` are stored in memory. To ensure `sign out` across multiple open windows, a logout event triggers a `storage event listener` which clears tokens and usernames in the memory of the current window. 
-- ##### Actions:
--  Ability to create an account. *(any User)*
--  Ability to sign in to an account. *(Registered Owner)*
--  Ability to sign out of an account. *(Registed Owner)*
-#### Products
-- The website features the ability to create, update and delete a product listing. A product listing is based on the `Product` model and each field is represented as either a `form` field or a `section` in an `article` depending on whether a product is being edited or being featured. 
-- ##### Actions:
--  Ability to create, edit and delete a product listing. *(Registered Owner)*
-- Ability to `save` and `un-save` a product listing. *(Registered User)*
+**Capabilities**
 
-#### Collections
-- The website features the ability to group any and all existing products into named collections aka `bulk deals`. A collection is based on the `collection` model, which is a name and a list of product listings. Each field is represented as either a `form` field or a `header` followed by a `ul` depending on whether a collection is in edit or display mode. 
-- ##### Actions:
--  Ability to create, edit and delete a named collection. *(Registered Owner)*
--  Ability to add and remove snippets to/from a collection. *(Registered Owner)*
+* **Product Management**: Add, edit, and delete products.
+* **Category Organization**: Group products into categories for easier browsing.
+* **Image Upload**: Upload and manage product images for each listing.
 
-#### Search
-- `search_text` indices are attached to the title and description fields of the `product` cluster. The frontend UI of the search feature is designed to return product listings that match a query. Additionally, the ability to query by `tags` and `product_type` is enabled by filtering these existing fields in the database.
-- ##### Actions:
- -  Ability to search product listings created by others. *(any User)*
- - Ability to filter product listings by type. *(any User)*
- - Ability to filter product listings by tags. *(any User)*
- -  Ability to `save` or `un-save` product listings from search. *(Registered User)*
- -  Ability to perform `crud` operations on product listings from search. *(Registered Owner)*
+**Actions**
 
-### Features Left to Implement
-- Add query params to all resources
-- User profile page
-- Ability to add friends
+* Add, edit, and delete products *(Registered Vendor)*
+* Categorize products and create subcategories *(Registered Vendor)*
+* Upload and manage product images *(Registered Vendor)*
+* Save or un-save a product listing *(Registered User)*
 
-## Technologies
-### Frameworks and Libraries
-  - ### [`cd frontend`](https://github.com/israelias/django-react-ecommerce/tree/master/frontend)
-    Please visit the [frontend](https://github.com/israelias/django-react-ecommerce/tree/master/frontend) sub directory for details on ReactJS Typescript frameworks and libraries.\
+---
 
-[Go to frontend](https://github.com/israelias/django-react-ecommerce/tree/master/frontend)
+#### 👤 Vendor Registration
 
-  - ### [`cd backend`](https://github.com/israelias/django-react-ecommerce/tree/master/backend)
-    Please visit the [backend](https://github.com/israelias/django-react-ecommerce/tree/master/backend) root directory for details on Python-Django frameworks and libraries.
+Each user can register as a **Vendor** and manage their own store.
+Account management includes sign up, sign in/out, and interactions with buyers.
 
-[Go to backend](https://github.com/israelias/django-react-ecommerce/tree/master/backend)
+For security:
 
-### Programs and Software
-- [VSCode:](https://www.vscode.com/) Visual Studiio Code 2020.3.2 by [Microsoft](https://www.microsoft.com/) is the IDE used to locally construct the project
-- [Git:](https://git-scm.com/) Git is used as the version control system and is utilized via the WebStorm terminal to `commit` to Git and `push` to GitHub.
-- [GitHub:](https://github.com/) GitHub is used to store the project's code and directory upon concurrent `push`es via Git.
-- [Adobe InDesign:](https://www.adobe.com/sea/products/xd.html) Adobe InDesign is used to mock wireframes.
+* Only the `username` is stored in **localStorage**.
+* Tokens are kept **in memory**.
+* A logout event triggers a **storage event listener** to clear tokens and usernames across all open tabs.
 
-## Notes
-- ....
+**Capabilities**
 
-## Testing
-### User Testing
--  As a new vistor, I want to have a good understanding of what the website does
-    - User arrives at home page.
-      - The screen for `Cheathub` appears with a description of its functionality.
-      - User reads description.
-    - User continues.
- 
-- As a new visitor, I want to be able to register for an account.
-    - User is clicks `Switch to sign up `
-        - The sign up form appears
-            - The username field is in focus
-            - User types types a username, email and password.
-              - The username is taken.
-              - An error toast alert appears.
-            - User modifies username
-        - User is redirected to his/her `collections` profile.
-    - User continues
-    - Review:
-    - A user is able to securely create an account.
-- As a Returning Visitor, I want to be able to log in securely.
-    - User clicks `Switch to sign in`
-      - The sign in form appears
-            - The email field is in focus
-            - User types types email and password.
-            - User hits enter.
-            - A success toast alert appears.
-        - User is redirected to his/her `collections` profile.
-    - User continues
-  
-- As a Returning Visitor, I want to be able to create a product listing
-    - User clicks `Add new product`
-      - A form appears.
-        - The title field is in focus.
-          - User inputs `title`, `description`, `tags`
-          - User uploads images.
-        - User clicks submit.
-          - A success toast alert appears.
-      - User is redirected to his/her `collections` profile.
-    - User continues
-    - Review:
-    - ... 
-- As a Returning Visitor, I want to be able to see my product listing.
-    - User arrives at `Collections` profile.
-      - A product listing appears.
-        - User sees product listing interface with his/her 
-    - User continues
-    - Review:
-    - ... 
-- As a Returning Visitor, I want to be able to edit my product listing.
-    - User clicks `Edit this product`
-      - A form appears.
-        - The title field is in focus.
-          - User modifies `description`
-          - User updates image.
-          - User adds optional `source` url.
-          - User adds additional optional `tags`
-        - User clicks submit.
-          - A success toast alert appears.
-      - User is redirected to his/her `collections` profile.
-    - User continues
- 
-- As a Returning Visitor, I want to be able to delete my product listing(s).
-    - User clicks `Edit this product`
-      - A form appears.
-        - The title field is in focus.
-          - User clicks `Delete`
-            - Modal appears
-            - The cancel button is in focus
-            - User confirms
-          - The modal is closed
-          - A success toast alert appears.
-      - User is redirected to his/her `collections` profile.
-    - User continues
+* **Vendor Registration**: Users can register as vendors to sell products.
+* **Account Management**: Update profile and contact information.
+* **Order Fulfillment**: Manage orders, including processing and shipping.
+* **Networking**: Connect with other vendors as “friends” for collaboration.
 
-- As a Returning Visitor, I want to be able to create a collection of my product listings.
-    - User clicks `Add New Collection`
-      - A form appears.
-        - The `name` field is in focus.
-          - User inputs names collection
-          - User selects existing listings to add.
-        - User clicks submit.
-          - A success toast alert appears.
-      - User is redirected to his/her `collections` profile.
-    - User continues
-- As a Returning Visitor, I want to be able to see collections of my product listings.
-    - User arrives at `Collections` profile.
-      - A `collections` card appears.
-        - User sees `collection` interface that includes product listings added.
-    - User continues
+**Actions**
 
-- As a Returning Visitor, I want to be able to edit collections of my product listings.
-    - User clicks `Edit this Collection`
-      - A form appears.
-        - The `name` field is in focus.
-          - User renames collection.
-          - User uses `select` input add more products.
-          - User uses `select` input to remove previous products.
-        - User clicks submit.
-          - A success toast alert appears.
-      - User is redirected to his/her `collections` profile.
-      - An updated `collection` appears.
-    - User continues
+* Register as a vendor *(New User)*
+* Log in *(Registered Vendor)*
+* Log out *(Registered Vendor)*
+* Update account information *(Registered Vendor)*
+* Add friends / connect with other vendors *(Registered Vendor)*
+* View and manage orders *(Registered Vendor)*
+* Track and manage sales history *(Registered Vendor)*
 
-- As a Returning Visitor, I want to be able to delete a collection of my product listing(s).
-    - User clicks `Edit this Collection`
-      - A form appears.
-        - The name field is in focus.
-          - User clicks `Delete`
-            - Modal appears
-            - The cancel button is in focus
-            - User confirms
-          - The modal is closed
-          - A success toast alert appears.
-      - User is redirected to his/her `collections` profile.
-    - User continues
+---
 
-- As A Returning Visitor, I want to be able to connect with someone interested in my product listing.
-    - ...
-      - ...
-        - ....
-        - ...
-          - ...
-          - ...
-    - User continues
+#### 📦 Orders
 
-- As A Returning Visitor, I want to be able to collect payment from someone purchasing my product.
-    - ...
-      - ...
-        - ....
-        - ...
-          - ...
-          - ...
-    - User continues
+The order module handles the entire purchase process. Customers can place orders, and vendors can update their status.
 
-- As A Returning Visitor, I want to be able to cancel a transaction.
-    - ...
-      - ...
-        - ....
-        - ...
-          - ...
-          - ...
-    - User continues
+**Capabilities**
 
-- As A Returning Visitor, I want to be able to connect with someone with a product I am interested in purchasing.
-    - ...
-      - ...
-        - ....
-        - ...
-          - ...
-          - ...
-    - User continues
+* **Order Creation**: Customers can place orders for listed products.
+* **Order Status**: Vendors can update order status (e.g., processing, shipped, completed).
+* **Order History**: Both customers and vendors can view past orders.
 
-- As A Returning Visitor, I want to be able to make payment to someone I am purchasing a product from.
-    - ...
-      - ...
-        - ....
-        - ...
-          - ...
-          - ...
-    - User continues
+**Actions**
 
-- As a Frequent Visitor, I want to be able to search product listings I have created.
-    - User clicks `Products`
-      - User is rerouted to `Products` page.
-      - A feed of all product listings appear.
-      - The `Product Search` input appears.   
-      - The `search` field is in focus.
-        - User types a `search text`
-          - The listings return products that match `search text`
-        - User uses `select` input to query by `product_type`
-          - The listings return products of `product_type`
-        - User uses `select` input to query by `tags`
-          - The listings return products that include input `tag`
-        - User clickes `Show All`
-          - The listings return most recent products posted.
-        - User scrolls to end of page 
-          - The `pagination` buttons appear
-          - User clicks `Next`
-            - Listings for next page appear.
-      - User continues
+* Place orders *(Registered User)*
+* Update order status *(Registered Vendor)*
+* View order history *(Registered User & Vendor)*
 
-- As a Frequent Visitor,  I want to be able to save product listings created by others.
-    - User is in `Products` page.
-      - A feed of all product listings appear.
-        - User finds a product listing.
-        - User clicks `Save`  
-          - A success toast appears 
-    - User continues
+---
 
-- I want to be able to see my saved product listings created by others.
-    - User is in `Collections` page.
-      - A collection named `Saves` appears.
-        - User finds all saved products as a collection.
-    - User continues
-- As a Frequent Visitor, I want to be able to un-save product listings created by others I have previously saved.
-    - User is in `Products` page.
-      - A feed of all product lustings appear.
-        - User finds a product listing.
-        - User clicks `UnSave`  
-          - A success toast appears 
-        - User clicks `Collections`
-        - The faves collection appears.
-        - User sees updated Saves.
-    - User continues
+### 🛠️ Features Left to Implement
 
-- As a Frequent Visitor, I want to be able to delete my account.
-    - User is clicks `Delete my account`
-      - Modal appears
-          - The cancel button is in focus
-            - User confirms
-          - The modal is closed
-        - Page is redirected to `/`
-        - User is no longer able to log in with credentials
-    - User continues
-    - Review:
-    - A user is able to securely remove his/her history from the database.
+#### 📚 Collections
 
+The ability to group products into **Collections** or **bulk deals**.
+Each collection consists of a name and a list of product listings. In **edit mode**, it is displayed as a form; in **view mode**, as a structured list.
 
-### Code Testing
-#### Frontend
-##### Performance, Accessibility, Best Practices, SEO, PWA
-[View Latest Results]()
-- Lighthouse via Vercel is used to test performace, which produces unique results on every `git push`. [lighthouse-badges](https://github.com/emazzotta/lighthouse-badges) is used to generate new badges for every deployment by installing ```npm i -g lighthouse-badges``` and pushing the new hashed url to the array of urls:
-    ```
-    lighthouse-badges 
-    -o docs/badges -r 
-    -u https://thrifthub.vercel.app/ [... all other urls]
-                       
-   # Output to docs/badges
-   # Badges will contain the respective
-      average score(s) of all the urls 
-      supplied, combined
-    ```
-- Lighthouse's metrics, namely Accessibility and Performance generate specific flags on each audit. Adjustments are made on each push that specifically address any issues. 
+**Actions**
 
-##### Accessibility Testing
-- [ChromeVox Extension](https://chrome.google.com/webstore/detail/chromevox-classic-extensi/kgejglhpjiefppelpmljglcjbhoiplfn?hl=en) was used to ensure that screen-reader accessibility standards are met. This was done by walking through the entire project with the screen-reader plugin enabled. Various adjustments were made following these tests. Notably, the tab-index order of nav elements, and changing refining HTML5 semantic elements for `role` clarity.
+* Create, edit, and delete collections *(Registered Owner)*
+* Add or remove products from a collection *(Registered Owner)*
 
-##### Browser Testing
+---
 
-- Throughout the development of the project, in-browser dev tools were used to test for consistency across browsers. The browsers themselves were equally used for general use-case testing. The following browsers' per-device applications were accessed with an iPhone 11 Pro, MacBook Pro 15" and iPad Pro 12.9":
-- Chrome Version: 83
-- Firefox 82
-- Opera 72
-- Safari 14
+#### 🔎 Search
 
-## Deployment
+Search is enabled on the `title` and `description` fields, with filters for `tags` and `product_type`.
+The UI is designed to return filtered, relevant results quickly.
 
-- The project frontend is written in [Typescript]() developed with [React](https://reactjs.org/), bootstrapped with [Create React App](https://github.com/facebook/create-react-app) and deployed with [Vercel](https://nextjs.org/docs/deployment). The backend is written in [Python](), developed with [Django Rest Framework]() to serve a restful database via [PostGres](). 
-  ### [`cd frontend`](https://github.com/israelias/django-react-ecommerce/tree/master/frontend)
-  Please visit the [frontend](https://github.com/israelias/django-react-ecommerce/tree/master/frontend) root directory for details on deployment steps.
-  ### [`cd backend`](https://github.com/israelias/django-react-ecommerce/tree/master/backend)
-  Please visit the [backend](https://github.com/israelias/django-react-ecommerce/tree/master/backend) root directory for details on deployment steps.
+**Actions**
 
-## Cloning This Repo
-- Clone this repo by running `git clone httpsL//github.com/israelias/django-react-ecommerce`
-- at the jump, `cd` to the name of this repo:
-`cd django-react-ecommerce`
-  ### [`cd frontend`](https://github.com/israelias/cheathub/tree/master/frontend)
-  Please visit the [frontend](https://github.com/israelias/cheathub/tree/master/frontend) root directory for details on required modules via `yarn install` and to start the frontend development server on `localhost:3000`.
-  ### [`cd backend`](https://github.com/israelias/cheathub/tree/master/backend)
-  Please visit the [backend](https://github.com/israelias/cheathub/tree/master/backend) root directory for details on required modules via `requirements.txt` and to start the backend development server on `localhost:8000`.
+* Search product listings created by others *(Any User)*
+* Filter product listings by type *(Any User)*
+* Filter product listings by tags *(Any User)*
+* Save or un-save search results *(Registered User)*
+* Perform CRUD operations on personal product listings *(Registered Owner)*
 
-[Go to frontend](https://github.com/israelias/django-react-ecommerce/tree/master/frontend)\
-[Go to backend](https://github.com/israelias/django-react-ecommerce/tree/master/backend)
+---
 
-## Credits
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
 
-### Content and Media
-- Product listings used to fill the database are random items gathered throughout the development of the project include url references in the product sources. 
+---
 
-### Acknowledgments
-#### ESLint and Typescript Configuration
-- [ESlint Typescript with Prettier](https://dev.to/benweiser/how-to-set-up-eslint-typescript-prettier-with-create-react-app-3675) 
-- [Create-React-App: Typescript, ESLint & Prettier with Airbnb style guides on VSCode](https://medium.com/react-courses/react-create-react-app-v3-4-1-a55f3e7a8d6d)
-- [Airbnb Javascript style guide — Key takeaway](https://medium.com/docon/airbnb-javascript-style-guide-key-takeaways-ffd0370c053)
--[Config ESLint, Prettier in Typescript React App](https://rajduraisamy.medium.com/config-eslint-prettier-in-typescript-react-app-c92ebf14a896)
-#### ReactJS and Typescript References
-- [ReactJS Typescript components](https://medium.com/react-courses/instant-write-reactjs-typescript-components-complete-beginners-guide-with-a-cheatsheet-e32a76022a44)
+## 🛠️ Technologies
 
-#### DRF with React/NextJS frontend References
-- [Next JS | Django Rest Framework - Build an ecommerce store](https://www.youtube.com/watch?v=AuRmc9OTC1s)
+### 📦 Frameworks & Libraries
 
+* ### [📱 Frontend (`cd frontend`)](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/frontend)
 
-### Mentoring
-- Aaron Sinnot
-- Code Institute tutors
-- Fellow Code Institute students
+  The frontend is built with **React Native** and **TypeScript**.
+  Full details of frameworks and libraries are documented in the [frontend directory](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/frontend).
+
+  ➡️ [Go to frontend](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/frontend)
+
+* ### [⚙️ Backend (`cd backend`)](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/backend)
+
+  The backend is developed with **Python/Django** and **Django Rest Framework (DRF)**.
+  More details on frameworks and libraries can be found in the [backend directory](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/backend).
+
+  ➡️ [Go to backend](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/backend)
+
+---
+
+### 💻 Programs & Software
+
+* [📝 **VSCode**](https://code.visualstudio.com/) — Main IDE used for development.
+* [🌿 **Git**](https://git-scm.com/) — Version control system for commits and collaboration.
+* [🐙 **GitHub**](https://github.com/) — Primary code hosting and team collaboration platform.
+* [🎨 **Adobe XD**](https://www.adobe.com/sea/products/xd.html) — Design and wireframing tool for UI/UX mockups.
+
+---
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+
+---
+## 🧪 Testing
+
+### 👥 User Testing
+
+To ensure a smooth user experience, real-world test scenarios were designed and executed.
+
+#### 🆕 New Visitor
+
+* **Quick understanding of the platform**: Visit homepage → Marketplace description displayed → User understands platform functionality.
+* **Account registration**: Click `Sign up` → Fill out form (username, email, password) → Handle duplicate username error with toast alert → Redirect to profile page → Successful registration.
+
+#### 🔑 Returning Visitor
+
+* **Secure login**: Click `Sign in` → Enter email/password → Success toast alert → Redirect to profile.
+* **Create product listing**: Click `Add New Product` → Fill out form (title, description, tags, image) → Submit → Success toast → Listing displayed in profile.
+* **View product listing**: Visit profile → User’s product listings displayed.
+* **Edit product listing**: Click `Edit this product` → Update description, image, and tags → Submit → Success toast → Updated listing in profile.
+* **Delete product listing**: Click `Delete` in edit form → Confirmation modal → Success toast → Listing removed.
+* **Manage collections**: Create, view, edit, and delete product collections (form-based with confirmation modals).
+* **Communicate with buyer/seller**: Use `Interested Buyer` or `Contact Seller` → Internal chat/messaging opens.
+* **Payments & transactions**: View, pay, or cancel transactions through a secure payment gateway.
+
+#### 🔄 Frequent Visitor
+
+* **Search products**: Click `Search Products` → Results based on text/tags/product type with filters and pagination.
+* **Save/unsave listings**: Save products of interest or remove from “Saves.”
+* **Manage saved listings**: View complete list in “Saved Listings.”
+* **Delete account**: Click `Delete My Account` → Confirmation modal → Account removed from database → Login disabled.
+
+---
+
+### 💻 Code Testing
+
+#### 📱 Frontend
+
+* **Performance / Accessibility / Best Practices / SEO / PWA**:
+  Tested with [Lighthouse](https://developers.google.com/web/tools/lighthouse) on Vercel.
+
+  * A new audit was triggered on every `git push`, and results were stored as badges using [lighthouse-badges](https://github.com/Daniellsty/lighthouse-badges).
+  * Key metrics (Performance & Accessibility) were reviewed after each push and issues addressed.
+
+  ```bash
+  lighthouse-badges \
+    -o docs/badges -r \
+    -u https://goldenhome.vercel.app/ [... other urls]
+  ```
+
+* **Accessibility Testing**:
+  Validated with [ChromeVox](https://chrome.google.com/webstore/detail/chromevox-classic-extensi/kgejglhpjiefppelpmljglcjbhoiplfn).
+
+  * Adjusted `tabindex` in navigation.
+  * Refined HTML5 semantic elements for clearer `role` attributes.
+
+* **Browser Testing**:
+  Cross-browser/device compatibility was verified using in-browser dev tools and real devices:
+
+  * Chrome 83
+  * Firefox 82
+  * Opera 72
+  * Safari 14
+
+  Tested on **iPhone 11 Pro**, **MacBook Pro 15"**, and **iPad Pro 12.9"**.
+
+---
+
+#### ⚙️ Backend
+
+* **Unit & Integration Tests**:
+  The backend leverages **Django’s built-in Test Framework** with `pytest-django` for extended coverage.
+
+  * Tests are organized per app (e.g., `account/tests`, `order/tests`, `store/tests`, `vendor/tests`).
+  * Each module contains tests for **models**, **serializers**, **views**, and **URLs**.
+  * `pytest` fixtures are used to generate test data for reproducibility.
+
+  ```bash
+  # Run all backend tests
+  cd backend
+  pytest --disable-warnings -q
+  ```
+
+* **Continuous Integration (CI)**:
+  Test execution is automated in GitHub Actions pipelines:
+
+  * Runs linting (`flake8`, `black`) and security checks (`bandit`).
+  * Applies migrations in a fresh PostgreSQL test database.
+  * Executes the full test suite before allowing merge to `main`.
+
+* **Coverage Reporting**:
+  `pytest-cov` is used to measure code coverage.
+  Coverage thresholds are enforced to maintain code quality.
+
+  ```bash
+  pytest --cov=apps --cov-report=term-missing
+  ```
+
+* **API Testing**:
+  DRF’s `APIClient` is used to validate endpoints, authentication flows, and permission logic.
+  Example: ensuring vendors cannot access restricted resources without proper tokens.
+
+---
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+
+---
+
+## 🚀 Deployment
+
+The frontend of the project is built with **TypeScript** and **React Native**, bootstrapped with **Expo**.
+Quick demo builds can be tested and executed using **Snack**.
+
+The backend is developed with **Python/Django Rest Framework**, serving a **PostgreSQL** database via RESTful APIs.
+
+---
+
+### 📱 [Frontend (`cd frontend`)](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/frontend)
+
+Full deployment instructions for the frontend are documented in the
+[frontend directory](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/frontend).
+
+➡️ [Go to frontend](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/frontend)
+
+---
+
+### ⚙️ [Backend (`cd backend`)](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/backend)
+
+Backend deployment steps, including database and server configuration, are documented in the
+[backend directory](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/backend).
+
+➡️ [Go to backend](https://github.com/PeakPy/GoldenHome-Marketplace/tree/master/backend)
+
+---
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+
+---
+## 🙌 Credits & Acknowledgments
+
+### 📎 Content & Media
+
+* Test data and product samples used to populate the database were randomly collected during development.
+* Each product’s reference link is stored in the `source` field to ensure transparency and traceability.
+
+---
+
+### 🙏 Acknowledgments
+
+#### ⚙️ ESLint & TypeScript Configuration
+
+* [ESLint + TypeScript + Prettier](https://dev.to/benweiser/how-to-set-up-eslint-typescript-prettier-with-create-react-app-3675)
+* [TypeScript + ESLint + Prettier with Airbnb style guides on VSCode](https://medium.com/react-courses/react-create-react-app-v3-4-1-a55f3e7a8d6d)
+* [Airbnb JavaScript style guide — Key takeaways](https://medium.com/docon/airbnb-javascript-style-guide-key-takeaways-ffd0370c053)
+* [Configuring ESLint & Prettier in a React + TypeScript App](https://rajduraisamy.medium.com/config-eslint-prettier-in-typescript-react-app-c92ebf14a896)
+
+#### ⚛️ ReactJS & TypeScript References
+
+* [Building ReactJS components with TypeScript (complete beginner’s guide + cheatsheet)](https://medium.com/react-courses/instant-write-reactjs-typescript-components-complete-beginners-guide-with-a-cheatsheet-e32a76022a44)
+
+#### 🔗 DRF + React/NextJS
+
+* [Build an e-commerce store with Next.js & Django Rest Framework](https://www.youtube.com/watch?v=AuRmc9OTC1s)
+
+---
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+
+---
+
+## 📜 License
+
+This project is licensed under the [MIT License](/LICENSE).
+All rights reserved © **PeakPy (Ehsan Akbari)**.
+
+---
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+

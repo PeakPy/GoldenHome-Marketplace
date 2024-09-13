@@ -36,7 +36,7 @@ export type VendorParams = VendorTypeParamList;
  * Third-level Context provider for all user-specific snipetts and collections data.
  * Relies on UserContext's username upon login to fetch user's data.
  *
- * @since 2021-04-08
+ * @since 2022-04-08
  */
 
 export enum VendorActionTypes {
