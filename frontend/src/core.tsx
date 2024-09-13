@@ -270,7 +270,7 @@ export const Core = () => {
         fallback={<Text>Loading…</Text>}
         documentTitle={{
           formatter: (options, route) =>
-            `${options?.title ?? route?.name} - ThriftHub`,
+            `${options?.title ?? route?.name} - GoldenHome-Marketplace`,
         }}
       >
         <ProductsDataProvider>

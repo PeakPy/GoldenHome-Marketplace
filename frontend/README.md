@@ -22,9 +22,9 @@
 
 
 ## Exports
-### Expo Publish 07/2021
-- [Manifest](https://exp.host/@israelias/MyTSProject/index.exp?sdkVersion=42.0.0)
-- [Project Page](https://expo.io/@israelias/MyTSProject)
+### Expo Publish 07/2022
+- [Manifest](https://exp.host/@PeakPy/MyTSProject/index.exp?sdkVersion=42.0.0)
+- [Project Page](https://expo.io/@PeakPy/MyTSProject)
 
 ## References
 ### Expo Distribute
