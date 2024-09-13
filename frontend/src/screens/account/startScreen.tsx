@@ -53,9 +53,9 @@ export default function StartScreen({
   return (
     <Background>
       <Logo />
-      <Header>Welcome to ThriftHub</Header>
+      <Header>Welcome to GoldenHome-Marketplace</Header>
       <Paragraph>
-        An online thrift store for second-hand goods!
+        An online GoldenHome store for second-hand goods!
       </Paragraph>
       <Button
         mode="contained"
