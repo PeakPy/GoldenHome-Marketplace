@@ -99,7 +99,7 @@ export const Splash = ({ isVisible }: { isVisible: boolean }) => {
               fontFamily: 'space-mono',
             }}
           >
-            ThriftHub
+            GoldenHome-Marketplace
           </Text>
         </View>
       )}
