@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it via the [Report a Vulnerability](https://github.com/israelias/thrifthub/security/advisories/new) page.
+If you discover a security vulnerability, please report it via the [Report a Vulnerability](https://github.com/PeakPy/GoldenHome-Marketplace/security/advisories/new) page.
 
 Please include as much additional information as possible to help us understand and resolve the issue, including:
 

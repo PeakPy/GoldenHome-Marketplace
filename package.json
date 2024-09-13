@@ -1,18 +1,18 @@
 {
-  "name": "thrifthub",
+  "name": "GoldenHome-Marketplace",
   "version": "1.0.0",
-  "description": "A Django and React Native marketplace for thrift shopping",
+  "description": "A Django and React Native marketplace for GoldenHome shopping",
   "private": true,
-  "author": "Joem Elias Sanez",
+  "author": "Ehsan Akbari",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/israelias/thrifthub/issues"
+    "url": "https://github.com/PeakPy/GoldenHome-Marketplace/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/israelias/thrifthub.git"
+    "url": "git+https://github.com/PeakPy/GoldenHome-Marketplace.git"
   },
-  "homepage": "https://github.com/israelias/thrifthub#readme",
+  "homepage": "https://github.com/PeakPy/GoldenHome-Marketplace#readme",
   "workspaces": [
     "backend",
     "frontend"

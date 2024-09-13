@@ -35,7 +35,7 @@ DEBUG = os.getenv("DEVELOPMENT")
 if DEBUG:
     ALLOWED_HOSTS = []
 else:
-    # ALLOWED_HOSTS = ["thrifthub-backend.herokuapp.com", "localhost"]
+    # ALLOWED_HOSTS = ["GoldenHome-Marketplace-backend.herokuapp.com", "localhost"]
     ALLOWED_HOSTS = ["*"]
 
 """
@@ -244,7 +244,7 @@ CART_SESSION_ID = "cart"
 
 if DEBUG:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-    DEFAULT_FROM_EMAIL = "noreply@thrifthub.com"
+    DEFAULT_FROM_EMAIL = "noreply@GoldenHome-Marketplace.com"
 else:
     EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
     EMAIL_USE_TLS = True
@@ -325,22 +325,22 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 CORS_ORIGIN_WHITELIST = [
-    "https://thrifthub-backend.onrender.com",
+    "https://GoldenHome-Marketplace-backend.onrender.com",
     "http://localhost:3000",
     "http://127.0.0.1:8001",
-    "https://thrifthub.vercel.app",
-    "https://thrift-hub.vercel.app",
-    "https://thrifthub-dev.vercel.app",
-    "https://thrifthub-prod.vercel.app",
-    "https://thrifthub-test.vercel.app",
+    "https://GoldenHome-Marketplace.vercel.app",
+    "https://GoldenHome-Marketplace.vercel.app",
+    "https://GoldenHome-Marketplace-dev.vercel.app",
+    "https://GoldenHome-Marketplace-prod.vercel.app",
+    "https://GoldenHome-Marketplace-test.vercel.app",
     "http://localhost:19006",
     "http://192.168.1.3:19006",
     "http://192.168.1.3:19006",
 ]
 
 # CORS_ALLOWED_ORIGIN_REGEXES = [
-#     r"^https://\w+\.thrifthub\.app$",
-#     r"^https://\w+\.thrift-hub\.app$",
+#     r"^https://\w+\.GoldenHome-Marketplace\.app$",
+#     r"^https://\w+\.GoldenHome-Marketplace\.app$",
 # ]
 
 # CSRF_TRUSTED_ORIGINS = [

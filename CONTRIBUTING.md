@@ -1,4 +1,4 @@
-# Contributing to ThriftHub
+# Contributing to GoldenHome-Marketplace
 
 Thank you for considering contributing to our project! This monorepo contains a Python Django backend and a React Native frontend. To ensure a smooth collaboration, please follow these guidelines.
 
@@ -32,21 +32,21 @@ By participating in this project, you agree to abide by our [Code of Conduct](CO
 2. **Clone Your Fork**: Clone your forked repository to your local machine. Replace `<your-username>` with your GitHub username.
 
    ```bash
-   git clone git@github.com:<your-username>/thrifthub.git
-   cd thrifthub
+   git clone git@github.com:<your-username>/GoldenHome-Marketplace.git
+   cd GoldenHome-Marketplace
    ```
 
 3. **Set Upstream Remote**: Add the original repository as a remote to keep your fork synchronized.
 
    ```bash
-   git remote add upstream git@github.com:israelias/thrifthub.git
+   git remote add upstream git@github.com:PeakPy/GoldenHome-Marketplace.git
    ```
 
 ## How to Contribute
 
 ### Reporting Bugs
 
-If you encounter a bug, please report it by [opening an issue](https://github.com/israelias/thrifthub/issues/new) and include:
+If you encounter a bug, please report it by [opening an issue](https://github.com/PeakPy/GoldenHome-Marketplace/issues/new) and include:
 
 - A clear and descriptive title.
 - Steps to reproduce the issue.
@@ -56,7 +56,7 @@ If you encounter a bug, please report it by [opening an issue](https://github.co
 
 ### Suggesting Enhancements
 
-To suggest an enhancement, please [open an issue](https://github.com/israelias/thrifthub/issues/new) and provide:
+To suggest an enhancement, please [open an issue](https://github.com/PeakPy/GoldenHome-Marketplace/issues/new) and provide:
 
 - A clear and descriptive title.
 - A detailed description of the proposed enhancement.
@@ -67,7 +67,7 @@ To suggest an enhancement, please [open an issue](https://github.com/israelias/t
 
 Before submitting a pull request (PR):
 
-1. **Discuss Changes**: It's recommended to [open an issue](https://github.com/israelias/thrifthub/issues/new) to discuss your proposed changes before working on them.
+1. **Discuss Changes**: It's recommended to [open an issue](https://github.com/PeakPy/GoldenHome-Marketplace/issues/new) to discuss your proposed changes before working on them.
 
 2. **Branch Naming**: Create a new branch for your work. Use descriptive names, such as `feature/add-authentication` or `bugfix/fix-login-error`.
 
@@ -83,7 +83,7 @@ Before submitting a pull request (PR):
    git push origin feature/your-feature-name
    ```
 
-5. **Open a Pull Request**: Navigate to the original repository and [open a pull request](https://github.com/israelias/thrifthub/compare). Provide a clear description of your changes and reference any related issues.
+5. **Open a Pull Request**: Navigate to the original repository and [open a pull request](https://github.com/PeakPy/GoldenHome-Marketplace/compare). Provide a clear description of your changes and reference any related issues.
 
 ## Development Workflow
 
