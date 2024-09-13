@@ -1,5 +1,5 @@
-# Thrifthub Backend Django E-Commerce API
-![](documentation/screenshots/thrifthub-backend_api.jpg?raw=true)
+# GoldenHome-Marketplace Backend Django E-Commerce API
+![](documentation/screenshots/GoldenHome-Marketplace-backend_api.jpg?raw=true)
 
 This is a Django E-Commerce API. It is a RESTful API that allows users to add and like products, and make purchases with other vendors. The API is built using Django and Django REST framework, and it includes features such as user authentication, product management, order processing, and more. 
 
@@ -154,7 +154,7 @@ The `OrdersApp` handles customer orders, including order creation, status update
 
 ## API Endpoints
 
-![](documentation/screenshots/thrifthub-backend_redoc.jpg?raw=true)
+![](documentation/screenshots/GoldenHome-Marketplace-backend_redoc.jpg?raw=true)
 
 ### VendorApp
 
@@ -209,7 +209,7 @@ The `OrdersApp` handles customer orders, including order creation, status update
   * **DELETE** `/orderdetail/<id>/`: Delete a specific order item.  
 
 ## OpenAPI (Swagger) Documentation
-![](documentation/screenshots/thrifthub-backend_swagger-spec.jpg?raw=true)
+![](documentation/screenshots/GoldenHome-Marketplace-backend_swagger-spec.jpg?raw=true)
 The Django application uses the `drf_yasg` package to generate OpenAPI (Swagger) documentation for the API. This setup helps in generating and customizing the API documentation.
 
 ### Key Components
@@ -223,7 +223,7 @@ The Django application uses the `drf_yasg` package to generate OpenAPI (Swagger)
   * Sets up the schema view using the `get_schema_view` function from `drf_yasg`. It uses the custom schema generator (`CustomOpenAPISchemaGenerator`), the API metadata (`api_info`), and allows public access to the documentation (`permissions.AllowAny`).
 
 ## GraphQL and Graphene
-![](documentation/screenshots/thrifthub-backend_graphql.jpg?raw=true)
+![](documentation/screenshots/GoldenHome-Marketplace-backend_graphql.jpg?raw=true)
 
 The Django application uses GraphQL with the graphene-django package to create a flexible and efficient API. This setup allows clients to perform complex queries and mutations on the Django models using GraphQL.  
 

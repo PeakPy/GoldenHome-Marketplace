@@ -1,8 +1,8 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "Django backend for ThriftHub",
-  "author": "israelias <israelias.js@gmail.com>",
+  "description": "Django backend for GoldenHome-Marketplace",
+  "author": "PeakPy <PeakPy.js@gmail.com>",
   "private": true,
   "scripts": {
     "start": "start.sh"

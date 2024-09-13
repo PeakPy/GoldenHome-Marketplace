@@ -22,11 +22,11 @@ class CompoundTagsSchema(SwaggerAutoSchema):
 
 # https://appliku.com/post/django-rest-framework-swagger-and-typescript-api-c
 api_info = openapi.Info(
-        title="ThriftHub API",
+        title="GoldenHome-Marketplace API",
         default_version="v1",
         description="Test description",
         terms_of_service="https://www.google.com/policies/terms/",
-        contact=openapi.Contact(email="israelias.js@gmail.com"),
+        contact=openapi.Contact(email="PeakPy.js@gmail.com"),
         license=openapi.License(name="MIT License"),
 )
 
