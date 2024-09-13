@@ -66,7 +66,7 @@ export default function TabTwoScreen() {
 
       try {
         const response = await fetch(
-          "https://thrifthub-backend.herokuapp.com/api/store?expand=product_images,vendor,product,category&include=vendor.name"
+          "https://GoldenHome-Marketplace-backend.herokuapp.com/api/store?expand=product_images,vendor,product,category&include=vendor.name"
           // "http://localhost:8000/api/store?expand=category,vendor,product_images"
         );
         const products = await response.json();
